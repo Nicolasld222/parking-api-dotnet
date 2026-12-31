@@ -7,7 +7,7 @@
 
 Sistema web para administrar un parqueadero: registra ingresos, cobra salidas, controla los cupos y calcula el recaudo diario. Se distribuye como un solo ejecutable con su propia base de datos, sin instalar nada más.
 
-![Pantalla principal](docs/captura.jpg)
+![Pantalla principal: ingreso por placa, cupos y vehículos adentro](docs/captura.png)
 
 ## Funcionalidades
 

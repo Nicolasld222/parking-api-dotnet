@@ -3,62 +3,100 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1247c4">
   <title>Parqueadero</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1><span aria-hidden="true">P</span> Parqueadero</h1>
-    <ul id="cupos" aria-label="Cupos disponibles"></ul>
-  </header>
-  <main>
-    <p id="aviso" role="status"></p>
+  <header class="caseta">
+    <h1><img src="icono.svg" alt="" width="44" height="44"> Parqueadero</h1>
 
-    <section>
-      <h2>Registrar ingreso</h2>
-      <form id="ingreso">
-        <label>Placa <input name="placa" required minlength="3" maxlength="12" autocomplete="off" autofocus></label>
-        <label>Vehículo
-          <select name="tipo"><option>Carro</option><option>Moto</option><option>Bicicleta</option></select>
+    <form id="ingreso">
+      <div>
+        <label for="placa">Placa del vehículo</label>
+        <label class="placa-grande">
+          <input id="placa" name="placa" placeholder="ABC123" required minlength="3" maxlength="12"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus>
         </label>
-        <button>Registrar ingreso</button>
-      </form>
+      </div>
+
+      <fieldset>
+        <legend>Tipo de vehículo</legend>
+        <label>
+          <input type="radio" name="tipo" value="Carro" checked>
+          <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M7 18H3v-5l4-1.500 4-5.500h9l5 5.500 4 1.500v5h-3M12 18h8M10 12h13"/><circle cx="9.500" cy="18" r="2.500"/><circle cx="22.500" cy="18" r="2.500"/></svg>
+          Carro
+        </label>
+        <label>
+          <input type="radio" name="tipo" value="Moto">
+          <svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="17" r="4"/><circle cx="25" cy="17" r="4"/><path d="M7 17l4-6h8l3-1M25 17 20 5h-3M11 17h7l3-7M5 10h6"/></svg>
+          Moto
+        </label>
+        <label>
+          <input type="radio" name="tipo" value="Bicicleta">
+          <svg viewBox="0 0 32 24" aria-hidden="true"><circle cx="7" cy="16" r="5"/><circle cx="25" cy="16" r="5"/><path d="M7 16l5-8h9l-6 8H7M12 8l3 8M25 16 20 5h3M10 5h4"/></svg>
+          Bicicleta
+        </label>
+      </fieldset>
+
+      <button>Registrar ingreso</button>
+    </form>
+  </header>
+
+  <main>
+    <section aria-label="Ocupación">
+      <ul id="cupos"></ul>
     </section>
 
-    <section>
-      <h2>Vehículos adentro</h2>
-      <div class="tabla"><table>
-        <thead><tr><th>Placa</th><th>Vehículo</th><th>Ingreso</th><th class="num">Valor actual</th><th></th></tr></thead>
+    <div class="pestanas" role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-adentro" aria-controls="adentro" aria-selected="true">Vehículos adentro</button>
+      <button role="tab" id="tab-recaudo" aria-controls="recaudo" aria-selected="false" tabindex="-1">Recaudo</button>
+      <button role="tab" id="tab-ajustes" aria-controls="ajustes" aria-selected="false" tabindex="-1">Tarifas y cupos</button>
+    </div>
+
+    <section id="adentro" role="tabpanel" aria-labelledby="tab-adentro">
+      <table>
+        <thead><tr><th>Placa</th><th>Vehículo</th><th>Ingreso</th><th>Tiempo</th><th class="num">Valor actual</th><th><span class="oculto">Acción</span></th></tr></thead>
         <tbody id="activos"></tbody>
-      </table></div>
+      </table>
     </section>
 
-    <section>
-      <h2>Recaudo del día</h2>
-      <label>Fecha <input type="date" id="fecha"></label>
-      <p id="recaudo"></p>
-      <div class="tabla"><table>
+    <section id="recaudo" role="tabpanel" aria-labelledby="tab-recaudo" hidden>
+      <div class="resumen">
+        <p><strong id="total-dia"></strong> <span id="salidas-dia"></span></p>
+        <label>Fecha <input type="date" id="fecha"></label>
+      </div>
+      <table>
         <thead><tr><th>Placa</th><th>Vehículo</th><th>Ingreso</th><th>Salida</th><th class="num">Pagó</th></tr></thead>
         <tbody id="salidas"></tbody>
-      </table></div>
+      </table>
     </section>
 
-    <section>
-      <h2>Tarifas y cupos</h2>
+    <section id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes" hidden>
       <p class="nota">Los cambios de precio aplican a los próximos ingresos.</p>
       <div id="tarifas"></div>
     </section>
   </main>
 
-  <dialog id="cobro">
-    <h2>Cobrar salida</h2>
-    <p id="detalle"></p>
-    <p id="total"></p>
+  <div id="aviso" hidden>
+    <p id="aviso-texto" role="status"></p>
+    <button id="aviso-cerrar" aria-label="Cerrar aviso">×</button>
+  </div>
+
+  <dialog id="cobro" aria-labelledby="cobro-titulo">
+    <h2 id="cobro-titulo">Cobrar salida</h2>
+    <p id="cobro-placa" class="placa"></p>
+    <dl>
+      <div><dt>Vehículo</dt><dd id="cobro-tipo"></dd></div>
+      <div><dt>Ingreso</dt><dd id="cobro-ingreso"></dd></div>
+      <div><dt>Tiempo</dt><dd id="cobro-tiempo"></dd></div>
+      <div class="total"><dt>Total</dt><dd id="cobro-total"></dd></div>
+    </dl>
     <form method="dialog">
       <button value="no" class="suave">Cancelar</button>
-      <button value="si">Confirmar salida</button>
+      <button value="si" autofocus>Confirmar salida</button>
     </form>
   </dialog>
 </body>
