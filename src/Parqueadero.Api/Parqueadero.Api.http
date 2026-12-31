@@ -1,0 +1,30 @@
+@host = http://localhost:5090
+
+GET {{host}}/api/cupos
+
+###
+POST {{host}}/api/tickets
+Content-Type: application/json
+
+{ "placa": "ABC123", "tipo": "Carro" }
+
+###
+GET {{host}}/api/tickets/activos
+
+###
+GET {{host}}/api/tickets/ABC123
+
+###
+POST {{host}}/api/tickets/ABC123/salida
+
+###
+GET {{host}}/api/tarifas
+
+###
+PUT {{host}}/api/tarifas/Carro
+Content-Type: application/json
+
+{ "valorHora": 4500, "valorMaximoDia": 32000, "minutosGracia": 10, "cupos": 30 }
+
+###
+GET {{host}}/api/reportes/diario

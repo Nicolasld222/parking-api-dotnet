@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parqueadero</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1><span aria-hidden="true">P</span> Parqueadero</h1>
+    <ul id="cupos" aria-label="Cupos disponibles"></ul>
+  </header>
+  <main>
+    <p id="aviso" role="status"></p>
+
+    <section>
+      <h2>Registrar ingreso</h2>
+      <form id="ingreso">
+        <label>Placa <input name="placa" required minlength="3" maxlength="12" autocomplete="off" autofocus></label>
+        <label>Vehículo
+          <select name="tipo"><option>Carro</option><option>Moto</option><option>Bicicleta</option></select>
+        </label>
+        <button>Registrar ingreso</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Vehículos adentro</h2>
+      <div class="tabla"><table>
+        <thead><tr><th>Placa</th><th>Vehículo</th><th>Ingreso</th><th class="num">Valor actual</th><th></th></tr></thead>
+        <tbody id="activos"></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Recaudo del día</h2>
+      <label>Fecha <input type="date" id="fecha"></label>
+      <p id="recaudo"></p>
+      <div class="tabla"><table>
+        <thead><tr><th>Placa</th><th>Vehículo</th><th>Ingreso</th><th>Salida</th><th class="num">Pagó</th></tr></thead>
+        <tbody id="salidas"></tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Tarifas y cupos</h2>
+      <p class="nota">Los cambios de precio aplican a los próximos ingresos.</p>
+      <div id="tarifas"></div>
+    </section>
+  </main>
+
+  <dialog id="cobro">
+    <h2>Cobrar salida</h2>
+    <p id="detalle"></p>
+    <p id="total"></p>
+    <form method="dialog">
+      <button value="no" class="suave">Cancelar</button>
+      <button value="si">Confirmar salida</button>
+    </form>
+  </dialog>
+</body>
+</html>

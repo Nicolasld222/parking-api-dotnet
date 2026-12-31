@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Parqueadero.Api/Parqueadero.Api.csproj" />
+    <Project Path="src/Parqueadero.Domain/Parqueadero.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Parqueadero.Tests/Parqueadero.Tests.csproj" />
+  </Folder>
+</Solution>

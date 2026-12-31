@@ -1,0 +1,55 @@
+# Compilación
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+/publicado/
+
+# Pruebas y cobertura
+[Tt]est[Rr]esult*/
+coverage*/
+*.trx
+*.coverage
+*.cobertura.xml
+
+# Base de datos local
+/src/Parqueadero.Api/datos/
+*.db
+*.db-shm
+*.db-wal
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.local.json
+*.pfx
+*.pem
+*.key
+
+# Paquetes y publicación
+*.nupkg
+*.snupkg
+*.pubxml
+*.pubxml.user
+
+# Editores
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# Herramientas personales
+/.claude/
+/CLAUDE.md
+
+# Sistema operativo y temporales
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp
